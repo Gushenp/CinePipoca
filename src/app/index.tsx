@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import Card from "../components/card";
 import Header from "../components/header";
@@ -6,58 +6,63 @@ import Header from "../components/header";
 export default function HomeScreen() {
   return (
     <View style={global.container}>
-      <Header />
+      <ScrollView
+        showsVerticalScrollIndicator={true}
+        contentContainerStyle={global.content}
+      >
+        <Header />
 
-      <View style={catalogo.container}>
-        <Text style={catalogo.Title}>Filmes em cartaz</Text>
+        <View style={catalogo.container}>
+          <Text style={catalogo.Title}>Filmes em cartaz</Text>
 
-        <View style={catalogo.cardContainer}>
-          <Card
-            titulo="Ilha do medo"
-            genero="Terror"
-            dispo={true}
-            horario="21:30"
-            duracao="1h 20min"
-            imagem={require("@/assets/imagens/ilha.jpg")}
-          />
+          <View style={catalogo.cardContainer}>
+            <Card
+              titulo="Ilha do medo"
+              genero="Terror"
+              dispo={true}
+              horario="21:30"
+              duracao="1h 20min"
+              imagem={require("@/assets/imagens/ilha.jpg")}
+            />
 
-          <Card
-            titulo="Interestelar"
-            genero="Ficção científica"
-            dispo={true}
-            horario="19:30"
-            duracao="2h 49min"
-            imagem={require("@/assets/imagens/interestekar.jpg")}
-          />
+            <Card
+              titulo="Interestelar"
+              genero="Ficção científica"
+              dispo={true}
+              horario="19:30"
+              duracao="2h 49min"
+              imagem={require("@/assets/imagens/interestekar.jpg")}
+            />
 
-          <Card
-            titulo="Batman"
-            genero="Ação"
-            dispo={false}
-            horario="Sem sessões"
-            duracao="2h 56min"
-            imagem={require("@/assets/imagens/batman.jpeg")}
-          />
+            <Card
+              titulo="Batman"
+              genero="Ação"
+              dispo={false}
+              horario="Sem sessões"
+              duracao="2h 56min"
+              imagem={require("@/assets/imagens/batman.jpeg")}
+            />
 
-          <Card
-            titulo="Avatar"
-            genero="Fantasia"
-            dispo={true}
-            horario="20:00"
-            duracao="2h 42min"
-            imagem={require("@/assets/imagens/avatar.jpg")}
-          />
+            <Card
+              titulo="Avatar"
+              genero="Fantasia"
+              dispo={true}
+              horario="20:00"
+              duracao="2h 42min"
+              imagem={require("@/assets/imagens/avatar.jpg")}
+            />
 
-          <Card
-            titulo="Matrix"
-            genero="Ficção científica"
-            dispo={true}
-            horario="22:00"
-            duracao="2h 16min"
-            imagem={require("@/assets/imagens/matriz.jpg")}
-          />
+            <Card
+              titulo="Matrix"
+              genero="Ficção científica"
+              dispo={true}
+              horario="22:00"
+              duracao="2h 16min"
+              imagem={require("@/assets/imagens/matriz.jpg")}
+            />
+          </View>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -69,13 +74,14 @@ const global = StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 10,
   },
-});
 
-// --- CATÁLOGO ---
+  content: {
+    paddingBottom: 20,
+  },
+});
 
 const catalogo = StyleSheet.create({
   container: {
-    flex: 1,
     marginTop: 10,
     backgroundColor: "#000000af",
     borderRadius: 10,
